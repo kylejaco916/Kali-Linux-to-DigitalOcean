@@ -31,11 +31,8 @@ runs:
     - name: Download Kali Linux Image
       run: wget ${{ env.IMAGE_URL }}
 
-    - name: Extract Image
-      run: tar -xvf kali-linux-${{ env.KALI_VERSION }}-cloud-genericcloud-amd64.tar.xz
-
-    - name: Compress Image to gzip
-      run: gzip -c disk.raw > disk.raw.gz
+    - name: Extract and Compress Image
+      run: tar -xOf kali-linux-${{ env.KALI_VERSION }}-cloud-genericcloud-amd64.tar.xz disk.raw | gzip > disk.raw.gz
 
     - name: Versioning
       run: |
